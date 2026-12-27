@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; object-src 'none'; base-uri 'none'">
+  <title>TrackPaper</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="plate.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+  <h1><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 6 14 2v28L2 34zM26 6l12-4v28l-12 4z" fill="#f2e6c1"/><path d="m14 2 12 4v28l-12-4z" fill="#abc4a1"/><path d="m4 26 8-13 8 9 8-12 8 9" fill="none" stroke="#c74928" stroke-width="3"/></svg>TrackPaper</h1>
+  <button id="language"></button>
+  <input type="file" id="file" accept=".gpx,application/gpx+xml" hidden>
+  <button id="open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12v5h14v-5M10 13V2M5 7l5-5 5 5"/></svg><span data-t="open"></span></button>
+</nav></header>
+<main>
+  <section id="printout">
+    <div id="paper">
+      <div id="art"></div>
+      <svg id="pointer" viewBox="0 0 1024 854" aria-hidden="true">
+        <circle id="locator" r="13" fill="#fffaf0" stroke="#193d35" stroke-width="3"/>
+        <circle id="pin" r="7" fill="#cf4923"/>
+        <path id="hair" stroke="#c74928" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <circle id="dot" r="7" stroke="#fffaf0" stroke-width="3" fill="#c74928"/>
+      </svg>
+    </div>
+    <div id="scrub">
+      <label for="cursor" data-t="inspect"></label>
+      <input type="range" id="cursor" min="0" max="10000" value="3300">
+      <output for="cursor" id="reading"></output>
+    </div>
+  </section>
+  <aside>
+    <section>
+      <label for="samples" data-t="route"></label>
+      <div class="samples">
+        <select id="samples">
+          <option value="long" data-t="long"></option>
+          <option value="short" data-t="short"></option>
+          <option id="local" value="local" data-t="local" disabled hidden></option>
+        </select>
+        <button id="gpx" data-tip="sampleSave" data-t="sampleGPX">Sample GPX ↓</button>
+      </div>
+      <label for="title" data-t="title"></label>
+      <input id="title" maxlength="28" autocomplete="off">
+      <p id="detail"></p>
+    </section>
+    <section>
+      <div class="sectionHeader"><h2 data-t="crop"></h2><button id="reset" data-t="reset"></button></div>
+      <div class="trim">
+        <label for="start" data-t="from"></label>
+        <output for="start" id="startRead"></output>
+        <input type="range" id="start" min="0" value="0">
+        <label for="end" data-t="to"></label>
+        <output for="end" id="endRead"></output>
+        <input type="range" id="end" min="0">
+      </div>
+      <p data-t="cropNote"></p>
+    </section>
+    <section>
+      <h2 data-t="output"></h2>
+      <div class="exports">
+        <button id="svg">SVG ↓</button>
+        <button id="png">PNG ↓</button>
+      </div>
+      <button id="print"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5Z"/></svg><span data-t="print"></span></button>
+      <p data-t="privacy"></p>
+    </section>
+  </aside>
+</main>
+<div role="alert" id="warning" hidden><span></span><button data-tip="dismiss">×</button></div>
+</body>
+</html>
